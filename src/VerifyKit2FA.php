@@ -66,12 +66,13 @@ final class VerifyKit2FA
      *
      * @param string $email The email address to send the code to
      * @param string|null $appName Your app name to display in the verification email (max 50 chars)
+     * @param string $delivery Delivery mode: "email" (default) sends via VerifyKit, "api" returns the code in the response
      * @return SendOtpResult
      * @throws ValidationException If the email format is invalid
      * @throws AuthenticationException If the API key is invalid
      * @throws RateLimitException If rate limit is exceeded
      */
-    public function sendOtp(string $email, ?string $appName = null): SendOtpResult
+    public function sendOtp(string $email, ?string $appName = null, string $delivery = 'email'): SendOtpResult
     {
         if (empty($email)) {
             throw new ValidationException('Email is required', 'INVALID_EMAIL');
@@ -81,9 +82,16 @@ final class VerifyKit2FA
             throw new ValidationException('Invalid email format', 'INVALID_EMAIL_FORMAT');
         }
 
+        if (!in_array($delivery, ['email', 'api'], true)) {
+            throw new ValidationException('Delivery must be "email" or "api"', 'INVALID_DELIVERY');
+        }
+
         $body = ['email' => $email];
         if ($appName !== null && $appName !== '') {
             $body['app_name'] = $appName;
+        }
+        if ($delivery !== 'email') {
+            $body['delivery'] = $delivery;
         }
 
         $response = $this->request('POST', '/v1/2fa/send', $body);
