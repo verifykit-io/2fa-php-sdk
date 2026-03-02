@@ -49,6 +49,7 @@ class VerifyKit2FAException extends Exception
         return match (true) {
             $statusCode === 401 => AuthenticationException::class,
             $statusCode === 403 => ForbiddenException::class,
+            $statusCode === 404 => NotFoundException::class,
             $statusCode === 429 => RateLimitException::class,
             $statusCode >= 400 && $statusCode < 500 => ValidationException::class,
             $statusCode >= 500 => ServerException::class,
