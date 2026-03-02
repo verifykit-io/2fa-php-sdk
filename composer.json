@@ -1,0 +1,60 @@
+{
+    "name": "verifykit-io/2fa-php-sdk",
+    "description": "Official PHP SDK for VerifyKit 2FA - Two-factor authentication via Email OTP",
+    "type": "library",
+    "keywords": [
+        "2fa",
+        "otp",
+        "two-factor",
+        "authentication",
+        "email-otp",
+        "verifykit",
+        "api",
+        "sdk",
+        "php"
+    ],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Nuno Miguel Duarte",
+            "email": "nuno.msde@gmail.com"
+        }
+    ],
+    "homepage": "https://verifykit.io",
+    "support": {
+        "email": "support@verifykit.io",
+        "issues": "https://github.com/verifykit-io/2fa-php-sdk/issues",
+        "docs": "https://verifykit.io/docs"
+    },
+    "require": {
+        "php": "^7.4 || ^8.0",
+        "ext-json": "*",
+        "ext-filter": "*"
+    },
+    "require-dev": {
+        "pestphp/pest": "^2.0",
+        "phpstan/phpstan": "^1.10"
+    },
+    "autoload": {
+        "psr-4": {
+            "VerifyKit2FA\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "VerifyKit2FA\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "analyse": "phpstan analyse src --level=max"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
